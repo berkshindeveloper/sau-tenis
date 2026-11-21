@@ -36,7 +36,7 @@
 
 ---
 
-### Görev 1: Puan ve sıralama mantığı
+### Task 1: Puan ve sıralama mantığı
 
 **Files:**
 - Create: `package.json`, `.gitignore`, `js/ranking.js`
@@ -101,7 +101,7 @@ test("playerHistory yeniden eskiye", () => { /* deniz → [t2 Şampiyon 1000, t1
 
 ---
 
-### Görev 2: Veri yükleme, yardımcılar, örnek veri
+### Task 2: Veri yükleme, yardımcılar, örnek veri
 
 **Files:**
 - Create: `js/config.js`, `js/data.js`, `js/ui.js`, `data/oyuncular.csv`, `data/turnuvalar.csv`, `data/sonuclar.csv`, `data/etkinlikler.csv`, `data/puanlar.csv`
@@ -142,7 +142,7 @@ assert.deepEqual(normalizeRows([{ "Ad ": " Elijah ", ULKE: "GB" }, { "Ad ": "", 
 
 ---
 
-### Görev 3: Ortak görünüm, dil ve varlıklar
+### Task 3: Ortak görünüm, dil ve varlıklar
 
 **Files:**
 - Create: `css/site.css`, `js/i18n.js`, `i18n/tr.json`, `i18n/en.json`, `assets/logo.png`, `assets/favicon.png`, `assets/apple-touch-icon.png`, `_shell.html` (sadece kopyalanacak header/footer kalıbı)
@@ -163,7 +163,7 @@ assert.deepEqual(normalizeRows([{ "Ad ": " Elijah ", ULKE: "GB" }, { "Ad ": "", 
 
 ---
 
-### Görev 4: Sıralama sayfası
+### Task 4: Sıralama sayfası
 
 **Files:** Create: `siralama.html`, `js/siralama.page.js`
 
@@ -178,7 +178,7 @@ assert.deepEqual(normalizeRows([{ "Ad ": " Elijah ", ULKE: "GB" }, { "Ad ": "", 
 
 ---
 
-### Görev 5: Oyuncu profili
+### Task 5: Oyuncu profili
 
 **Files:** Create: `oyuncu.html`, `js/oyuncu.page.js`
 
@@ -191,7 +191,7 @@ assert.deepEqual(normalizeRows([{ "Ad ": " Elijah ", ULKE: "GB" }, { "Ad ": "", 
 
 ---
 
-### Görev 6: Takvim
+### Task 6: Takvim
 
 **Files:** Create: `takvim.html`, `js/takvim.page.js`
 
@@ -203,7 +203,7 @@ assert.deepEqual(normalizeRows([{ "Ad ": " Elijah ", ULKE: "GB" }, { "Ad ": "", 
 
 ---
 
-### Görev 7: Ana sayfa
+### Task 7: Ana sayfa
 
 **Files:** Create: `index.html`, `js/home.page.js`
 
@@ -216,7 +216,7 @@ assert.deepEqual(normalizeRows([{ "Ad ": " Elijah ", ULKE: "GB" }, { "Ad ": "", 
 
 ---
 
-### Görev 8: Güncelleme rehberi ve yayın
+### Task 8: Güncelleme rehberi ve yayın
 
 **Files:** Create: `README.md`, `docs/GUNCELLEME.md`
 
