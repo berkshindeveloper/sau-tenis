@@ -1,0 +1,87 @@
+{
+  "nav": {
+    "ranking": "Sıralama",
+    "calendar": "Takvim",
+    "club": "Kulüp",
+    "courts": "Kortlar"
+  },
+  "common": {
+    "men": "Erkekler",
+    "women": "Kadınlar",
+    "error": "Veriler şu an yüklenemedi, biraz sonra tekrar deneyin.",
+    "instagram": "Instagram",
+    "whatsapp": "WhatsApp'tan yaz",
+    "rights": "Sakarya Üniversitesi Tenis Kulübü"
+  },
+  "home": {
+    "title": "SAÜ Tenis Kulübü",
+    "tagline": "Sakarya Üniversitesi Tenis Kulübü",
+    "club_title": "Kulüp",
+    "club_text": "[Kulüp hakkında metni: ne zaman kurulduk, ne yapıyoruz, kimler katılabilir.]",
+    "join": "Bize katıl",
+    "courts_title": "Kortlarımız",
+    "courts_text": "[Kortların kısa tanıtımı.]",
+    "courts_count": "Kort sayısı",
+    "courts_count_v": "[Kort sayısı]",
+    "courts_surface": "Zemin",
+    "courts_surface_v": "[Zemin]",
+    "courts_hours": "Açık saatler",
+    "courts_hours_v": "[Saatler]",
+    "courts_access": "Nasıl kullanılır",
+    "courts_access_v": "[Kimler kullanabilir, kime başvurulur]",
+    "map": "Haritada aç",
+    "upcoming_title": "Yaklaşan",
+    "upcoming_empty": "Şu an planlanmış etkinlik yok.",
+    "all_calendar": "Tüm takvim →",
+    "ranking_title": "Sıralama",
+    "all_ranking": "Tüm sıralama →"
+  },
+  "ranking": {
+    "title": "Sıralama",
+    "page_title": "Sıralama · SAÜ Tenis",
+    "season": "Dönem",
+    "col_rank": "Sıra",
+    "col_player": "Oyuncu",
+    "col_points": "Puan",
+    "col_played": "Turnuva",
+    "empty": "Bu dönemde henüz sonuç yok."
+  },
+  "player": {
+    "page_title": "Oyuncu · SAÜ Tenis",
+    "not_found": "Oyuncu bulunamadı.",
+    "back": "← Sıralamaya dön",
+    "rank": "Sıra",
+    "points": "Puan",
+    "best": "En iyi derece",
+    "not_ranked": "Bu dönem sıralamada yok",
+    "history": "Turnuva geçmişi",
+    "col_date": "Tarih",
+    "col_tournament": "Turnuva",
+    "col_round": "Tur",
+    "col_points": "Puan",
+    "no_history": "Henüz turnuva sonucu yok."
+  },
+  "calendar": {
+    "title": "Takvim",
+    "page_title": "Takvim · SAÜ Tenis",
+    "upcoming": "Yaklaşan",
+    "past": "Geçmiş",
+    "results": "Sonuçlar",
+    "register": "Kayıt ol",
+    "details": "Detaylar",
+    "empty": "Şu an planlanmış etkinlik yok.",
+    "past_empty": "Henüz geçmiş etkinlik yok.",
+    "event": "Etkinlik",
+    "tournament": "Turnuva"
+  },
+  "rounds": {
+    "Şampiyon": "Şampiyon",
+    "Finalist": "Finalist",
+    "Yarı final": "Yarı final",
+    "Çeyrek final": "Çeyrek final",
+    "Son 16": "Son 16",
+    "Son 32": "Son 32",
+    "Son 64": "Son 64",
+    "Çekildi": "Çekildi"
+  }
+}

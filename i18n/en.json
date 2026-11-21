@@ -1,0 +1,87 @@
+{
+  "nav": {
+    "ranking": "Rankings",
+    "calendar": "Calendar",
+    "club": "Club",
+    "courts": "Courts"
+  },
+  "common": {
+    "men": "Men",
+    "women": "Women",
+    "error": "We couldn't load the data right now. Please try again in a moment.",
+    "instagram": "Instagram",
+    "whatsapp": "Message us on WhatsApp",
+    "rights": "Sakarya University Tennis Club"
+  },
+  "home": {
+    "title": "SAÜ Tennis Club",
+    "tagline": "Sakarya University Tennis Club",
+    "club_title": "Club",
+    "club_text": "[About the club: when we started, what we do, who can join.]",
+    "join": "Join us",
+    "courts_title": "Our courts",
+    "courts_text": "[Short introduction to the courts.]",
+    "courts_count": "Courts",
+    "courts_count_v": "[Number of courts]",
+    "courts_surface": "Surface",
+    "courts_surface_v": "[Surface]",
+    "courts_hours": "Opening hours",
+    "courts_hours_v": "[Hours]",
+    "courts_access": "How to play",
+    "courts_access_v": "[Who can use them, who to contact]",
+    "map": "Open in Maps",
+    "upcoming_title": "Upcoming",
+    "upcoming_empty": "Nothing scheduled right now.",
+    "all_calendar": "Full calendar →",
+    "ranking_title": "Rankings",
+    "all_ranking": "Full rankings →"
+  },
+  "ranking": {
+    "title": "Rankings",
+    "page_title": "Rankings · SAÜ Tennis",
+    "season": "Season",
+    "col_rank": "Rank",
+    "col_player": "Player",
+    "col_points": "Points",
+    "col_played": "Events",
+    "empty": "No results this season yet."
+  },
+  "player": {
+    "page_title": "Player · SAÜ Tennis",
+    "not_found": "Player not found.",
+    "back": "← Back to rankings",
+    "rank": "Rank",
+    "points": "Points",
+    "best": "Best result",
+    "not_ranked": "Not ranked this season",
+    "history": "Tournament history",
+    "col_date": "Date",
+    "col_tournament": "Tournament",
+    "col_round": "Round",
+    "col_points": "Points",
+    "no_history": "No tournament results yet."
+  },
+  "calendar": {
+    "title": "Calendar",
+    "page_title": "Calendar · SAÜ Tennis",
+    "upcoming": "Upcoming",
+    "past": "Past",
+    "results": "Results",
+    "register": "Register",
+    "details": "Details",
+    "empty": "Nothing scheduled right now.",
+    "past_empty": "No past events yet.",
+    "event": "Event",
+    "tournament": "Tournament"
+  },
+  "rounds": {
+    "Şampiyon": "Winner",
+    "Finalist": "Finalist",
+    "Yarı final": "Semifinal",
+    "Çeyrek final": "Quarterfinal",
+    "Son 16": "Round of 16",
+    "Son 32": "Round of 32",
+    "Son 64": "Round of 64",
+    "Çekildi": "Withdrew"
+  }
+}
