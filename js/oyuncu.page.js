@@ -46,7 +46,7 @@ function render() {
             el("th", {}, t("player.col_date")), el("th", {}, t("player.col_tournament")),
             el("th", {}, t("player.col_round")), el("th", { class: "r" }, t("player.col_points")))),
           el("tbody", {}, history.map((h) => el("tr", { class: "small" },
-            el("td", { class: "cnt" }, fmtDate(parseDate(h.tournament.tarih), L)),
+            el("td", { class: "muted" }, fmtDate(parseDate(h.tournament.tarih), L)),
             el("td", { class: "pl" }, field(h.tournament, "ad", L), " ",
               el("span", { class: "badge" }, fmtPoints(toNumber(h.tournament.puan), L))),
             el("td", {}, roundLabel(h.round)),

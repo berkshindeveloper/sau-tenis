@@ -15,7 +15,8 @@ export function normalizeRows(rows) {
       const out = {};
       for (const [k, v] of Object.entries(row)) {
         const key = k.trim().toLowerCase();
-        if (key) out[key] = String(v ?? "").trim();
+        // E/K compare exactly elsewhere; a typed "k" must not drop a whole ranking.
+        if (key) out[key] = key === "cinsiyet" ? String(v ?? "").trim().toUpperCase() : String(v ?? "").trim();
       }
       return out;
     })

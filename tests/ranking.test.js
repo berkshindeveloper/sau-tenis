@@ -139,3 +139,13 @@ test("bestRound tur sırasına göre en iyi derece", () => {
   assert.equal(bestRound([{ round: "Çekildi" }]), "Çekildi");
   assert.equal(bestRound([]), null);
 });
+
+test("toNumber İngilizce yerel ayar ve yüzde işareti", () => {
+  assert.equal(toNumber("2,000.00"), 2000);
+  assert.equal(toNumber("2.000,00"), 2000);
+  assert.equal(toNumber("2,000"), 2000);
+  assert.equal(toNumber("1.5"), 1.5);
+  assert.equal(toNumber("%65"), 65);
+  assert.equal(toNumber("65%"), 65);
+  assert.equal(toNumber("%2,5"), 2.5);
+});

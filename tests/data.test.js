@@ -12,3 +12,7 @@ test("normalizeRows başlık ve değerleri kırpar, boş satırları atar", () =
 test("normalizeRows boş başlıklı sütunu atar", () => {
   assert.deepEqual(normalizeRows([{ id: "a", "": "x" }]), [{ id: "a" }]);
 });
+
+test("normalizeRows cinsiyeti büyük harfe çevirir", () => {
+  assert.deepEqual(normalizeRows([{ id: "a", cinsiyet: " k " }]), [{ id: "a", cinsiyet: "K" }]);
+});

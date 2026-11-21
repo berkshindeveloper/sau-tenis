@@ -18,12 +18,13 @@ export function parseDate(s) {
   return date.getMonth() === +mo - 1 && date.getDate() === +d ? date : null;
 }
 
-// Turkish locale uses "," for decimals and "." for thousands ("2,5", "2.000").
+// Cells arrive as displayed: Turkish "2,5" / "2.000", English "2,000.00", sometimes "%65".
+// Pure 3-digit grouping is thousands; otherwise the last separator is the decimal point.
 export function toNumber(s) {
-  const t = String(s ?? "").replace(/\s/g, "");
+  let t = String(s ?? "").replace(/[\s%]/g, "");
   if (!t) return NaN;
-  if (t.includes(",")) return Number(t.replace(/\./g, "").replace(",", "."));
-  if (/^\d{1,3}(\.\d{3})+$/.test(t)) return Number(t.replace(/\./g, ""));
+  if (/^\d{1,3}([.,]\d{3})+$/.test(t)) return Number(t.replace(/[.,]/g, ""));
+  t = t.lastIndexOf(",") > t.lastIndexOf(".") ? t.replace(/\./g, "").replace(",", ".") : t.replace(/,/g, "");
   return Number(t);
 }
 

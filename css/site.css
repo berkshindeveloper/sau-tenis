@@ -79,7 +79,7 @@ tr.top .rk { color: var(--neon); }
 .fi { margin-right: 10px; border-radius: 2px; }
 .pts { font: 700 21px var(--display); letter-spacing: .02em; white-space: nowrap; }
 tr.small .pts { font-size: 17px; }
-.cnt { color: var(--muted); }
+.cnt, .muted { color: var(--muted); }
 
 /* ---- cards ---- */
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }

@@ -4,13 +4,16 @@ Sitedeki sıralama, turnuvalar ve etkinlikler tek bir Google E-Tablo'dan okunur.
 
 ## 1. Tabloyu bir kez kurmak (ilk sefer)
 
-1. Kulübün ortak Gmail hesabıyla Google E-Tablo'da yeni bir tablo aç.
-2. Beş sekme oluştur ve adlarını tam olarak şöyle yaz: `Oyuncular`, `Turnuvalar`, `Sonuclar`, `Etkinlikler`, `Puanlar`.
-3. Her sekmeye `data/` klasöründeki aynı adlı CSV dosyasını içe aktar: **Dosya → İçe aktar → Yükle → "Mevcut sayfayı değiştir"**.
+1. Kulübün ortak Gmail hesabıyla Google E-Tablo'da yeni bir tablo aç. **Dosya → Ayarlar → Yerel ayar: Türkiye** seç (tarih ve sayı biçimleri buna göre okunur).
+2. Beş sekme oluştur: `Oyuncular`, `Turnuvalar`, `Sonuclar`, `Etkinlikler`, `Puanlar`. (Adlar, 4. adımdaki açılır listelerin bu sekmeleri bulabilmesi için önemli.)
+3. Her sekmeye `data/` klasöründeki aynı adlı CSV dosyasını içe aktar: **Dosya → İçe aktar → Yükle → "Mevcut sayfayı değiştir"**. Dosyaları GitHub'daki repodan alabilirsin (repo → `data` → dosya → **Download raw file**).
+   - İçe aktardıktan sonra adında **"(örnek)"** geçen satırları sil: bunlar sadece görünümü göstermek için konmuş sahte turnuva ve etkinliklerdir.
+   - İlk satırdaki başlıkları değiştirme; site sütunları bu adlarla bulur.
 4. Yanlış yazımı önlemek için `Sonuclar` sekmesinde açılır listeler kur (**Veri → Veri doğrulama**):
    - `turnuva_id` sütunu → "Aralıktaki açılır liste" → `Turnuvalar!A2:A`
    - `oyuncu_id` sütunu → `Oyuncular!A2:A`
    - `tur` sütunu → `Puanlar!A2:A`
+   - `Oyuncular` ve `Turnuvalar` sekmelerindeki `cinsiyet` sütunu → "Açılır liste" → `E`, `K`
 5. Her sekmeyi yayınla: **Dosya → Paylaş → Web'de yayınla → sekmeyi seç → "Virgülle ayrılmış değerler (.csv)" → Yayınla**. Çıkan 5 linki kopyala.
 6. Linkleri `js/config.js` dosyasındaki `SHEETS` bölümüne yapıştır (bunu bir kez yazılımcı yapar):
    `players` = Oyuncular, `tournaments` = Turnuvalar, `results` = Sonuclar, `events` = Etkinlikler, `ratios` = Puanlar.
@@ -51,7 +54,7 @@ Turnuva bitince her oyuncu için `Sonuclar` sekmesine **bir** satır ekle: oyunc
 - Maça hiç çıkmadan çekilen oyuncu: `Çekildi` (ATP kuralı, 0 puan).
 - 3.lük maçı puanı etkilemez; iki yarı finalist de `Yarı final` alır.
 - Küçük kuralarda tur adı kura büyüklüğüne göre verilir (ör. 5 kişilik kurada yarı finalden önceki tur `Çeyrek final`).
-- Puanı site hesaplar: turnuva puanı × tur oranı. Oranlar `Puanlar` sekmesindedir (Şampiyon %100, Finalist %65, Yarı final %40, Çeyrek final %20, Son 16 %10, Son 32 %5, Son 64 %2,5, Çekildi %0).
+- Puanı site hesaplar: turnuva puanı × tur oranı ÷ 100. Oranlar `Puanlar` sekmesindedir: Şampiyon 100, Finalist 65, Yarı final 40, Çeyrek final 20, Son 16 10, Son 32 5, Son 64 2,5, Çekildi 0. `oran` sütununa düz sayı yaz (65), yüzde biçimi verme.
 
 ### Etkinlik (antrenman, buluşma vb.)
 `Etkinlikler` sekmesine satır ekle: `tarih`, `saat`, `baslik_tr`, `baslik_en`, `aciklama_tr`, `aciklama_en`, `yer`, `link`. İngilizce sütunlar boşsa İngilizce sayfada Türkçesi görünür.

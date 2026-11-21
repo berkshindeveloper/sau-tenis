@@ -11,6 +11,6 @@ export const SHEETS = {
 
 // instagram: full profile link. whatsapp: number with country code, digits only (e.g. 905xxxxxxxxx).
 export const CONTACT = {
-  instagram: "",
+  instagram: "https://www.instagram.com/sauteniskulubu/",
   whatsapp: "",
 };
