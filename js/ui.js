@@ -28,3 +28,7 @@ export function el(tag, attrs = {}, ...children) {
   }
   return node;
 }
+
+const locale = (lang) => (lang === "en" ? "en-GB" : "tr-TR");
+export const fmtDate = (date, lang, opts = { day: "numeric", month: "short", year: "numeric" }) =>
+  date ? date.toLocaleDateString(locale(lang), opts) : "";

@@ -112,3 +112,11 @@ export function currentSeason(data) {
   if (played.length) return played.reduce((a, b) => (time(b) > time(a) ? b : a)).donem;
   return seasons(data)[0] ?? null;
 }
+
+const ROUND_ORDER = [CHAMPION, "Finalist", "Yarı final", "Çeyrek final", "Son 16", "Son 32", "Son 64", WITHDRAWN];
+
+// Best round reached in a playerHistory() list; unknown round names rank last.
+export function bestRound(history) {
+  const rank = (r) => (ROUND_ORDER.includes(r) ? ROUND_ORDER.indexOf(r) : ROUND_ORDER.length);
+  return history.reduce((best, h) => (best === null || rank(h.round) < rank(best) ? h.round : best), null);
+}

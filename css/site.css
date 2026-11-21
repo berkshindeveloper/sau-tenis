@@ -126,3 +126,20 @@ tr.small .pts { font-size: 17px; }
 }
 
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---- player profile (ATP player page layout) ---- */
+.profile { display: flex; align-items: end; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+.profile h1 { margin: 6px 0 0; font: 800 64px/0.95 var(--display); letter-spacing: .01em; text-transform: uppercase; display: flex; align-items: center; gap: 16px; }
+.profile h1 .fi { font-size: 36px; margin: 0; }
+.profile .season { color: var(--muted); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+.stats { display: flex; gap: 32px; }
+.stat b { display: block; font: 800 40px/1 var(--display); }
+.stat span { color: var(--muted); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+.stat.hl b { color: var(--neon); }
+.back { display: inline-block; margin-top: 16px; color: var(--muted); text-decoration: none; font-size: 14px; }
+.back:hover { color: var(--neon); }
+@media (max-width: 600px) {
+  .profile h1 { font-size: 44px; }
+  .stats { gap: 22px; }
+  .stat b { font-size: 30px; }
+}

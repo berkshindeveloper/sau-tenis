@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   parseDate, toNumber, pointsFor, standings, rankingWithMovement,
-  playerHistory, seasons, currentSeason,
+  playerHistory, seasons, currentSeason, bestRound,
 } from "../js/ranking.js";
 
 const RATIOS = [
@@ -132,4 +132,10 @@ test("playerHistory yeniden eskiye", () => {
   const h = playerHistory(mk([R("t2", "deniz", "Şampiyon")]), "deniz");
   assert.deepEqual(h.map((x) => [x.tournament.id, x.round, x.points]),
     [["t2", "Şampiyon", 1000], ["t1", "Çeyrek final", 400]]);
+});
+
+test("bestRound tur sırasına göre en iyi derece", () => {
+  assert.equal(bestRound([{ round: "Son 16" }, { round: "Yarı final" }, { round: "Çekildi" }]), "Yarı final");
+  assert.equal(bestRound([{ round: "Çekildi" }]), "Çekildi");
+  assert.equal(bestRound([]), null);
 });

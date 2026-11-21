@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oyuncu · SAÜ Tenis</title>
+<meta name="theme-color" content="#0B0F14">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/css/flag-icons.min.css">
+<link rel="stylesheet" href="css/site.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js" defer></script>
+<script src="js/i18n.js" defer></script>
+</head>
+<body>
+<header class="nav-wrap">
+  <nav class="nav wrap" aria-label="Ana menü">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt="SAÜ Tenis" width="57" height="42"></a>
+    <div class="menu">
+      <a href="siralama.html" data-i18n="nav.ranking">Sıralama</a>
+      <a href="takvim.html" data-i18n="nav.calendar">Takvim</a>
+      <a href="index.html#kulup" data-i18n="nav.club">Kulüp</a>
+      <a href="index.html#kortlar" data-i18n="nav.courts">Kortlar</a>
+    </div>
+    <div class="lang"><button type="button" data-set-lang="tr" aria-pressed="true">TR</button><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="sec page-head" id="player"></section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <img src="assets/logo.png" alt="SAÜ Tenis" width="48" height="36">
+    <span>© <span data-year></span> <span data-i18n="common.rights">Sakarya Üniversitesi Tenis Kulübü</span></span>
+    <div class="social"></div>
+  </div>
+</footer>
+<script type="module" src="js/oyuncu.page.js"></script>
+</body>
+</html>
