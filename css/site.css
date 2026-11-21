@@ -109,7 +109,7 @@ tr.small .pts { font-size: 17px; }
   .nav { flex-wrap: wrap; height: auto; padding: 10px 16px; gap: 8px 16px; }
   .brand img { height: 34px; }
   .lang { margin-left: auto; }
-  .menu { order: 3; width: 100%; justify-content: flex-start; overflow-x: auto; gap: 20px; scrollbar-width: none; }
+  .menu { order: 3; flex: 1 0 100%; justify-content: flex-start; overflow-x: auto; gap: 20px; scrollbar-width: none; }
   .h h1 { font-size: 32px; }
   .h h2 { font-size: 28px; }
   .hero { min-height: 340px; }
@@ -124,3 +124,5 @@ tr.small .pts { font-size: 17px; }
   html { scroll-behavior: auto; }
   .hero-video { display: none; }
 }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

@@ -20,10 +20,10 @@ function footer() {
   if (!box) return;
   const ig = safeUrl(CONTACT.instagram);
   const wa = whatsappUrl();
-  box.replaceChildren(
+  box.replaceChildren(...[
     ig && el("a", { class: "btn", href: ig, target: "_blank", rel: "noopener", "data-i18n": "common.instagram" }, t("common.instagram")),
     wa && el("a", { class: "btn", href: wa, target: "_blank", rel: "noopener", "data-i18n": "common.whatsapp" }, t("common.whatsapp")),
-  );
+  ].filter(Boolean));
 }
 
 // Shows the "couldn't load" notice above `target` when any sheet tab failed.
