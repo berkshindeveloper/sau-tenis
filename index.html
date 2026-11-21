@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAÜ Tenis Kulübü</title>
+<meta name="theme-color" content="#0B0F14">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/css/flag-icons.min.css">
+<link rel="stylesheet" href="css/site.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js" defer></script>
+<script src="js/i18n.js" defer></script>
+</head>
+<body data-title-key="home.title">
+<header class="nav-wrap">
+  <nav class="nav wrap" aria-label="Ana menü">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt="SAÜ Tenis" width="57" height="42"></a>
+    <div class="menu">
+      <a href="siralama.html" data-i18n="nav.ranking">Sıralama</a>
+      <a href="takvim.html" data-i18n="nav.calendar">Takvim</a>
+      <a href="index.html#kulup" data-i18n="nav.club">Kulüp</a>
+      <a href="index.html#kortlar" data-i18n="nav.courts">Kortlar</a>
+    </div>
+    <div class="lang"><button type="button" data-set-lang="tr" aria-pressed="true">TR</button><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div>
+  </nav>
+</header>
+
+<header class="hero">
+  <!-- Drone video goes here once it arrives (see README):
+  <video class="hero-video" autoplay muted loop playsinline poster="assets/hero.jpg"><source src="assets/hero.mp4" type="video/mp4"></video> -->
+  <svg class="hero-lines" viewBox="0 0 600 300" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true">
+    <g transform="translate(300 160) scale(1 .45)">
+      <rect x="-230" y="-260" width="460" height="520"/><line x1="-180" y1="-260" x2="-180" y2="260"/><line x1="180" y1="-260" x2="180" y2="260"/>
+      <line x1="-230" y1="0" x2="230" y2="0" stroke-width="4"/><line x1="-180" y1="-140" x2="180" y2="-140"/><line x1="-180" y1="140" x2="180" y2="140"/>
+      <line x1="0" y1="-140" x2="0" y2="140"/>
+    </g>
+  </svg>
+  <div class="in">
+    <h1 class="sr" data-i18n="home.title">SAÜ Tenis Kulübü</h1>
+    <img src="assets/logo.png" alt="SAÜ Tenis" width="360" height="267">
+    <p data-i18n="home.tagline">Sakarya Üniversitesi Tenis Kulübü</p>
+  </div>
+</header>
+<main class="wrap">
+  <section class="sec" id="kulup">
+    <div class="h"><h2 data-i18n="home.club_title">Kulüp</h2></div>
+    <div class="about">
+      <p data-i18n="home.club_text"></p>
+      <div class="actions" id="club-actions"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="kortlar">
+    <div class="h"><h2 data-i18n="home.courts_title">Kortlarımız</h2>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Sakarya+%C3%9Cniversitesi+Tenis+Kortlar%C4%B1" target="_blank" rel="noopener" data-i18n="home.map">Haritada aç</a></div>
+    <p class="lead" data-i18n="home.courts_text"></p>
+    <div class="facts">
+      <div class="fact"><span data-i18n="home.courts_count"></span><b data-i18n="home.courts_count_v"></b></div>
+      <div class="fact"><span data-i18n="home.courts_surface"></span><b data-i18n="home.courts_surface_v"></b></div>
+      <div class="fact"><span data-i18n="home.courts_hours"></span><b data-i18n="home.courts_hours_v"></b></div>
+      <div class="fact"><span data-i18n="home.courts_access"></span><b data-i18n="home.courts_access_v"></b></div>
+    </div>
+    <!-- shortcut: map searches by name until the club sends the exact pin; replace q= with coordinates then. -->
+    <iframe class="map" title="SAÜ Tenis Kortları" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      src="https://www.google.com/maps?q=Sakarya+%C3%9Cniversitesi+Tenis+Kortlar%C4%B1&amp;output=embed"></iframe>
+  </section>
+
+  <section class="sec">
+    <div class="h"><h2 data-i18n="home.upcoming_title">Yaklaşan</h2><a href="takvim.html" data-i18n="home.all_calendar">Tüm takvim →</a></div>
+    <div id="upcoming"></div>
+  </section>
+
+  <section class="sec">
+    <div class="h"><h2 data-i18n="home.ranking_title">Sıralama</h2></div>
+    <div class="previews" id="ranking-preview"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <img src="assets/logo.png" alt="SAÜ Tenis" width="48" height="36">
+    <span>© <span data-year></span> <span data-i18n="common.rights">Sakarya Üniversitesi Tenis Kulübü</span></span>
+    <div class="social"></div>
+  </div>
+</footer>
+<script type="module" src="js/home.page.js"></script>
+</body>
+</html>
