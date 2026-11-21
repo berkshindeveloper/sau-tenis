@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAÜ Tenis — Tasarım Yönleri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/css/flag-icons.min.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #2a2d33; font-family: Inter, system-ui, sans-serif; color: #fff; }
+  .page { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 24px; max-width: 1500px; margin: 0 auto; }
+  @media (max-width: 1000px) { .page { grid-template-columns: 1fr; padding: 12px; } }
+  .label { font: 700 22px "Barlow Condensed", sans-serif; letter-spacing: .04em; margin: 0 0 10px; color: #ddd; }
+  .label small { font: 400 13px Inter, sans-serif; color: #9a9ea6; letter-spacing: 0; margin-left: 8px; }
+  .note { text-align: center; color: #9a9ea6; font-size: 13px; padding: 0 24px 24px; }
+
+  /* ---- shared mockup structure, colors come from the theme variables ---- */
+  .site { background: var(--bg); border-radius: 14px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,.45); }
+  .nav { display: flex; align-items: center; gap: 22px; padding: 14px 24px; border-bottom: 1px solid var(--line); background: var(--bg); }
+  .nav img { height: 40px; }
+  .nav a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; }
+  .nav a.on { color: var(--text); }
+  .nav .sp { flex: 1; }
+  .lang { font-size: 12px; border: 1px solid var(--line2); border-radius: 999px; padding: 4px 10px; color: var(--muted); }
+  .lang b { color: var(--neon); }
+
+  .hero { position: relative; height: 300px; display: grid; place-items: center; text-align: center; overflow: hidden; background: var(--hero); }
+  .hero svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: var(--lines-op); }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 40%, var(--bg)); }
+  .hero .in { position: relative; z-index: 1; }
+  .hero img { width: 260px; filter: drop-shadow(0 6px 24px rgba(0,0,0,.5)); }
+  .hero p { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+  .tag { position: absolute; top: 12px; right: 12px; z-index: 1; font-size: 11px; color: var(--muted); border: 1px dashed var(--line2); padding: 3px 8px; border-radius: 6px; }
+
+  .sec { padding: 26px 24px; }
+  .h { display: flex; align-items: end; justify-content: space-between; margin-bottom: 14px; }
+  .h h2 { margin: 0; font: 800 34px/1 "Barlow Condensed", sans-serif; letter-spacing: .02em; text-transform: uppercase; }
+  .sel { font-size: 13px; color: var(--text); background: var(--card); border: 1px solid var(--line2); border-radius: 8px; padding: 7px 12px; }
+  .tabs { display: flex; gap: 24px; border-bottom: 1px solid var(--line); margin-bottom: 4px; }
+  .tabs span { padding: 10px 0; font: 700 18px "Barlow Condensed", sans-serif; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+  .tabs .on { color: var(--text); box-shadow: inset 0 -3px 0 var(--neon); }
+
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 12px 8px; }
+  th.r, td.r { text-align: right; }
+  td { padding: 0 8px; height: 54px; border-top: 1px solid var(--line); font-size: 16px; }
+  tr.small td { height: 40px; font-size: 14px; }
+  tbody tr:hover td { background: var(--hover); }
+  .rk { font: 700 24px "Barlow Condensed", sans-serif; width: 48px; }
+  tr.small .rk { font-size: 18px; }
+  tr.top .rk { color: var(--neon); }
+  .mv { width: 44px; font-size: 12px; font-weight: 600; }
+  .up { color: var(--neon); } .dn { color: #ff6b6b; }
+  .pl { font-weight: 600; } .pl .fi { margin-right: 10px; border-radius: 2px; }
+  .pts { font: 700 20px "Barlow Condensed", sans-serif; letter-spacing: .02em; }
+  tr.small .pts { font-size: 17px; }
+  .cnt { color: var(--muted); }
+
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .card .d { font: 700 15px "Barlow Condensed", sans-serif; color: var(--neon); letter-spacing: .06em; text-transform: uppercase; }
+  .card h3 { margin: 6px 0 4px; font-size: 16px; }
+  .card p { margin: 0; color: var(--muted); font-size: 13px; }
+  .badge { display: inline-block; margin-top: 10px; font: 800 13px "Barlow Condensed", sans-serif; letter-spacing: .06em; color: var(--badge-ink); background: var(--neon); border-radius: 4px; padding: 2px 8px; }
+
+  /* ---- theme 1: night session (near-black) ---- */
+  .t1 { --bg:#0B0F14; --hero:radial-gradient(ellipse at 50% 0%, #1b2a1c 0%, #0B0F14 70%); --card:#121821; --text:#F4F6F8; --muted:#8B95A3;
+        --line:rgba(255,255,255,.07); --line2:rgba(255,255,255,.16); --hover:rgba(182,251,10,.04); --neon:#B6FB0A; --badge-ink:#0B0F14; --lines-op:.22; }
+  /* ---- theme 2: night navy ---- */
+  .t2 { --bg:#0A1230; --hero:radial-gradient(ellipse at 50% 0%, #1D3A8A 0%, #0A1230 70%); --card:#111C45; --text:#F2F5FF; --muted:#8E9CC7;
+        --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.18); --hover:rgba(255,255,255,.035); --neon:#B6FB0A; --badge-ink:#0A1230; --lines-op:.28; }
+</style>
+</head>
+<body>
+
+<template id="tpl">
+  <div class="site">
+    <nav class="nav">
+      <img src="logo.png" alt="SAÜ Tenis">
+      <span class="sp"></span>
+      <a class="on" href="#">Sıralama</a><a href="#">Takvim</a><a href="#">Kulüp</a><a href="#">Kortlar</a>
+      <span class="lang"><b>TR</b> | EN</span>
+    </nav>
+    <header class="hero">
+      <svg viewBox="0 0 600 300" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#fff" stroke-width="2">
+        <g transform="translate(300 160) scale(1 .45) rotate(0)">
+          <rect x="-230" y="-260" width="460" height="520"/><line x1="-180" y1="-260" x2="-180" y2="260"/><line x1="180" y1="-260" x2="180" y2="260"/>
+          <line x1="-230" y1="0" x2="230" y2="0" stroke-width="4"/><line x1="-180" y1="-140" x2="180" y2="-140"/><line x1="-180" y1="140" x2="180" y2="140"/>
+          <line x1="0" y1="-140" x2="0" y2="140"/>
+        </g>
+      </svg>
+      <span class="tag">drone videosu burada oynayacak</span>
+      <div class="in"><img src="logo.png" alt=""><p>Sakarya Üniversitesi Tenis Kulübü</p></div>
+    </header>
+    <section class="sec">
+      <div class="h"><h2>Sıralama</h2><span class="sel">2026-Güz ▾</span></div>
+      <div class="tabs"><span class="on">Erkekler</span><span>Kadınlar</span></div>
+      <table>
+        <thead><tr><th>Sıra</th><th></th><th>Oyuncu</th><th class="r">Puan</th><th class="r">Turnuva</th></tr></thead>
+        <tbody>
+          <tr class="top"><td class="rk">1</td><td class="mv"></td><td class="pl"><span class="fi fi-gb"></span>Elijah</td><td class="r pts">2.000</td><td class="r cnt">1</td></tr>
+          <tr class="top"><td class="rk">2</td><td class="mv up">▲2</td><td class="pl"><span class="fi fi-id"></span>Yunaz</td><td class="r pts">1.300</td><td class="r cnt">1</td></tr>
+          <tr class="top"><td class="rk">3</td><td class="mv dn">▼1</td><td class="pl"><span class="fi fi-tr"></span>Doğan</td><td class="r pts">800</td><td class="r cnt">1</td></tr>
+          <tr><td class="rk">4</td><td class="mv"></td><td class="pl"><span class="fi fi-tr"></span>Deniz</td><td class="r pts">800</td><td class="r cnt">1</td></tr>
+          <tr><td class="rk">5</td><td class="mv up">▲3</td><td class="pl"><span class="fi fi-tr"></span>Furkan</td><td class="r pts">400</td><td class="r cnt">1</td></tr>
+          <tr class="small"><td class="rk">11</td><td class="mv dn">▼2</td><td class="pl"><span class="fi fi-tr"></span>Gökay</td><td class="r pts">200</td><td class="r cnt">1</td></tr>
+          <tr class="small"><td class="rk">12</td><td class="mv"></td><td class="pl"><span class="fi fi-my"></span>Zaidan</td><td class="r pts">100</td><td class="r cnt">1</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section class="sec" style="padding-top:0">
+      <div class="h"><h2>Yaklaşan</h2></div>
+      <div class="cards">
+        <div class="card"><div class="d">14 Aralık · 11:00</div><h3>Kış Turnuvası</h3><p>SAÜ Tenis Kortları · Kort 1–2</p><span class="badge">1000</span></div>
+        <div class="card"><div class="d">Her Çarşamba · 18:00</div><h3>Kulüp Antrenmanı</h3><p>Tüm seviyeler, raket bizden</p></div>
+      </div>
+    </section>
+  </div>
+</template>
+
+<main class="page">
+  <div><p class="label">1 · Gece maçı <small>antrasit + neon · önerim</small></p><div id="m1" class="t1"></div></div>
+  <div><p class="label">2 · Gece lacivert <small>lacivert + neon</small></p><div id="m2" class="t2"></div></div>
+</main>
+<p class="note">Örnek veri: puanlar, sıralar ve bayraklar gerçek değil, sadece görünümü göstermek için.</p>
+
+<script>
+  const tpl = document.getElementById("tpl");
+  for (const id of ["m1", "m2"]) document.getElementById(id).append(tpl.content.cloneNode(true));
+</script>
+</body>
+</html>
