@@ -1,23 +1,28 @@
 id,ad,cinsiyet,ulke,aktif
-elijah,Elijah,E,,E
-murat,Murat,E,,E
-emre,Emre,E,,E
-nurasyl,Nurasyl,E,,E
-deniz,Deniz,E,,E
-dogan,Doğan,E,,E
-ibrahim,İbrahim,E,,E
-yunaz,Yunaz,E,,E
-yigit,Yiğit,E,,E
-zaidan,Zaidan,E,,E
-baburbek,Baburbek,E,,E
-axel,Axel,E,,E
-aryo,Aryo,E,,E
-muhammed-fatih,Muhammed Fatih,E,,E
-furkan,Furkan,E,,E
+elijah,Elijah Munyenyembe,E,ZM,E
+murat,Murat İnce,E,TR,E
+emre,Emre Fermancı,E,TR,E
+nurasyl,Nurasyl Saken,E,KZ,E
+deniz,Deniz Günden,E,TR,E
+dogan,Doğan Çolak,E,TR,E
+ibrahim,İbrahim Polat,E,TR,E
+yunaz,Yunaz Pradana,E,ID,E
+yigit,Yiğit,E,TR,E
+zaidan,Zaidan Ahmaad,E,ID,E
+baburbek,Baburbek,E,-,E
+axel,Axel Syahputra,E,ID,E
+aryo,Aryo Fariz,E,ID,E
+muhammed-fatih,Fatih Kavalcı,E,TR,E
+furkan,Furkan Güner,E,TR,E
 yasar,Yaşar,E,,E
 gokay,Gökay,E,,E
-melisa,Melisa,K,,E
-ebrar,Ebrar,K,,E
-syefira,Syefira,K,,E
-zeynep,Zeynep,K,,E
-rafina,Rafina,K,,E
+ozan,Ozan Aydoğan,E,TR,E
+fatih-karatas,Fatih Karataş,E,TR,E
+utku,Utku Bengi,E,TR,E
+okan,Okan Koca,E,TR,E
+melisa,Melisa,K,TR,E
+ebrar,Ebrar Sağır,K,TR,E
+syefira,Syefira Wardhana,K,ID,E
+zeynep,Zeynep Dağ,K,TR,E
+rafina,Rafina,K,ID,E
+zehra,Zehra,K,TR,E

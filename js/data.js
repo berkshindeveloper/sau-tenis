@@ -6,6 +6,8 @@ const LOCAL = {
   results: "data/sonuclar.csv",
   ratios: "data/puanlar.csv",
   events: "data/etkinlikler.csv",
+  matches: "data/maclar.csv",
+  rules: "data/kurallar.csv",
 };
 
 // Sheets headers and cells often carry stray spaces or capitals, and exports end in blank rows.

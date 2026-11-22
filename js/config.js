@@ -7,6 +7,8 @@ export const SHEETS = {
   results: "",
   ratios: "",
   events: "",
+  matches: "",
+  rules: "",
 };
 
 // instagram: full profile link. whatsapp: number with country code, digits only (e.g. 905xxxxxxxxx).

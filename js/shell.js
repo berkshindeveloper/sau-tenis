@@ -4,9 +4,9 @@ import { el, safeUrl } from "./ui.js";
 
 export const t = (key) => window.I18n.t(key);
 export const lang = () => window.I18n.lang;
-export const roundLabel = (round) => {
-  const label = t(`rounds.${round}`);
-  return label === `rounds.${round}` ? round : label;
+export const roundLabel = (round, group = "rounds") => {
+  const label = t(`${group}.${round}`);
+  return label === `${group}.${round}` ? round : label;
 };
 
 export function whatsappUrl() {

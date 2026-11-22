@@ -92,6 +92,7 @@ Hatayı azaltmak için `oyuncu_id`, `turnuva_id` ve `tur` sütunlarında açıl�
   - Instagram/WhatsApp butonları.
 - `siralama.html`: E/K sekmeleri, dönem seçici, tablo (sıra, oyuncu, puan, turnuva sayısı). İsimler profile bağlanır.
 - `oyuncu.html?id=…`: profil sayfası.
+- `maclar.html` (11-23'te eklendi): Sofascore'un günlük tenis sayfası düzeni, koyu temada. Gün gezgini (‹ ›), günün maçları turnuvaya göre gruplu; satırda tur + durum, iki oyuncu (bayrak), kazanılan set sayısı ve set başına oyun skoru. Sağda seçili maçın kartı (`?d=YYYY-MM-DD&m=…` ile paylaşılabilir), altında seçili turnuvanın format tablosu ve kuralları. Veri: E-Tablo `Maclar` ve `Kurallar` sekmeleri.
 - `takvim.html`: yaklaşan ve geçmiş turnuvalar ile etkinlikler.
 - Ortak header (TR/EN, menü) ve footer (iletişim, sosyal medya).
 

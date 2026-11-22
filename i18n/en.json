@@ -1,6 +1,7 @@
 {
   "nav": {
     "ranking": "Rankings",
+    "matches": "Matches",
     "calendar": "Calendar",
     "club": "Club",
     "courts": "Courts"
@@ -73,6 +74,37 @@
     "past_empty": "No past events yet.",
     "event": "Event",
     "tournament": "Tournament"
+  },
+  "matches": {
+    "title": "Matches",
+    "page_title": "Matches · SAÜ Tennis",
+    "prev_day": "Previous day",
+    "next_day": "Next day",
+    "empty": "No matches entered yet.",
+    "date": "Date",
+    "round": "Round",
+    "format": "Format",
+    "set": "Set",
+    "walkover_note": "Walkover: the opponent did not play (W/O).",
+    "done": "Ended",
+    "walkover": "W/O",
+    "scheduled": "Scheduled",
+    "court": "Court",
+    "rules_title": "Tournament rules",
+    "format_title": "Match format",
+    "col_round": "Round",
+    "col_format": "Format",
+    "rules_list": "Rules"
+  },
+  "match_rounds": {
+    "Final": "Final",
+    "Üçüncülük maçı": "Third place",
+    "Yarı final": "Semifinals",
+    "Çeyrek final": "Quarterfinals",
+    "Son 16": "Round of 16",
+    "Son 32": "Round of 32",
+    "Son 64": "Round of 64",
+    "Ön tur": "Round 1"
   },
   "rounds": {
     "Şampiyon": "Winner",

@@ -1,6 +1,7 @@
 {
   "nav": {
     "ranking": "Sıralama",
+    "matches": "Maçlar",
     "calendar": "Takvim",
     "club": "Kulüp",
     "courts": "Kortlar"
@@ -73,6 +74,37 @@
     "past_empty": "Henüz geçmiş etkinlik yok.",
     "event": "Etkinlik",
     "tournament": "Turnuva"
+  },
+  "matches": {
+    "title": "Maçlar",
+    "page_title": "Maçlar · SAÜ Tenis",
+    "prev_day": "Önceki gün",
+    "next_day": "Sonraki gün",
+    "empty": "Henüz girilmiş maç yok.",
+    "date": "Tarih",
+    "round": "Tur",
+    "format": "Format",
+    "set": "Set",
+    "walkover_note": "Hükmen galibiyet: rakip maça çıkmadı (W/O).",
+    "done": "Bitti",
+    "walkover": "W/O",
+    "scheduled": "Planlandı",
+    "court": "Kort",
+    "rules_title": "Turnuva kuralları",
+    "format_title": "Maç formatı",
+    "col_round": "Tur",
+    "col_format": "Format",
+    "rules_list": "Kurallar"
+  },
+  "match_rounds": {
+    "Final": "Final",
+    "Üçüncülük maçı": "Üçüncülük maçı",
+    "Yarı final": "Yarı final",
+    "Çeyrek final": "Çeyrek final",
+    "Son 16": "Son 16",
+    "Son 32": "Son 32",
+    "Son 64": "Son 64",
+    "Ön tur": "Ön tur"
   },
   "rounds": {
     "Şampiyon": "Şampiyon",

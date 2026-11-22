@@ -21,12 +21,13 @@ npm test
 
 | Dosya | Ne işe yarar |
 |---|---|
-| `index.html`, `siralama.html`, `oyuncu.html`, `takvim.html` | Sayfalar |
+| `index.html`, `siralama.html`, `maclar.html`, `oyuncu.html`, `takvim.html` | Sayfalar |
 | `_shell.html` | Ortak `<head>`, menü ve footer kalıbı (yeni sayfa açarken kopyala) |
 | `css/site.css` | Tüm stiller ("Gece maçı" teması) |
 | `i18n/tr.json`, `i18n/en.json` | Sayfa metinleri. Kort bilgileri ve kulüp metni burada (`home.*`) |
 | `js/config.js` | E-Tablo CSV linkleri, Instagram ve WhatsApp |
 | `js/ranking.js` | Puan ve sıralama hesabı (testli) |
+| `js/matches.js` | Maç listesi, gün/turnuva gruplama ve turnuva kuralları (testli) |
 | `js/calendar.js`, `js/cards.js` | Takvim ayrımı ve kart görünümü |
 | `js/data.js`, `js/ui.js`, `js/shell.js`, `js/i18n.js` | Veri okuma, yardımcılar, ortak sayfa kodu, dil değiştirme |
 | `js/*.page.js` | Her sayfanın kodu |
