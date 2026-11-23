@@ -250,3 +250,15 @@ tr.small .pts { font-size: 17px; }
 .booking .panel p { margin: 0 0 16px; color: var(--muted); }
 @media (max-width: 800px) { .booking { grid-template-columns: 1fr; } }
 .m-meta b.m-time { color: var(--text); font-size: 12px; }
+
+/* ---- home: club moments (video + Instagram posts) ---- */
+.media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 16px; align-items: start; }
+.media-card { display: grid; width: 100%; max-width: 420px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.media-frame { container-type: inline-size; background: #000; }
+.media-video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: #000; }
+/* Instagram's frame is a 4:5 picture plus about 200px of header and buttons. */
+.media-ig { display: block; width: 100%; height: calc(125cqw + 200px); border: 0; background: #fff; }
+.media-cap { display: grid; gap: 6px; padding: 14px 16px 16px; }
+.media-cap h3 { margin: 0; font: 700 18px var(--display); letter-spacing: .04em; text-transform: uppercase; }
+.media-cap p { margin: 0; color: var(--muted); font-size: 14px; }
+.media-cap .more { margin-top: 4px; }

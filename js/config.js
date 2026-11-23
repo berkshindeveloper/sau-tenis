@@ -10,6 +10,7 @@ export const SHEETS = {
   matches: "",
   rules: "",
   board: "",
+  media: "",
 };
 
 // instagram: full profile link. whatsapp: group invite link (https://chat.whatsapp.com/...) or a number with country code.

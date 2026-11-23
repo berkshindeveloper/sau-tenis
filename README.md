@@ -28,6 +28,8 @@ npm test
 | `js/config.js` | E-Tablo CSV linkleri, Instagram ve WhatsApp |
 | `js/ranking.js` | Puan ve sıralama hesabı (testli) |
 | `js/matches.js` | Maç listesi, gün/turnuva gruplama ve turnuva kuralları (testli) |
+| `js/media.js` | Ana sayfadaki video ve Instagram gönderileri; sadece güvenli linkleri kabul eder (testli) |
+| `assets/media/` | Siteye gömülen videolar ve kapak görselleri (küçültülmüş mp4) |
 | `js/calendar.js`, `js/cards.js` | Takvim ayrımı ve kart görünümü |
 | `js/data.js`, `js/ui.js`, `js/shell.js`, `js/i18n.js` | Veri okuma, yardımcılar, ortak sayfa kodu, dil değiştirme |
 | `js/*.page.js` | Her sayfanın kodu |

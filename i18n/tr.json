@@ -48,7 +48,9 @@
     "booking_rule_5": "Aldığın randevuya 2 kez gelmezsen o eğitim-öğretim döneminde randevu alamazsın.",
     "booking_rule_6": "Hafta sonu randevuları, hafta içi mesai saatlerinde tesis görevlilerinden bizzat alınır.",
     "booking_rule_7": "Sistemden randevu alamıyorsan tesis sorumlusuna başvur.",
-    "booking_rule_8": "Randevuna geldiğinde tesisteki danışmaya mutlaka bilgi ver."
+    "booking_rule_8": "Randevuna geldiğinde tesisteki danışmaya mutlaka bilgi ver.",
+    "media_title": "Kulüpten kareler",
+    "media_open": "Instagram'da aç →"
   },
   "ranking": {
     "title": "Sıralama",

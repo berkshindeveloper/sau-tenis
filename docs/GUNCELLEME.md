@@ -5,7 +5,7 @@ Sitedeki sıralama, turnuvalar ve etkinlikler tek bir Google E-Tablo'dan okunur.
 ## 1. Tabloyu bir kez kurmak (ilk sefer)
 
 1. Kulübün ortak Gmail hesabıyla Google E-Tablo'da yeni bir tablo aç. **Dosya → Ayarlar → Yerel ayar: Türkiye** seç (tarih ve sayı biçimleri buna göre okunur).
-2. Sekiz sekme oluştur: `Oyuncular`, `Turnuvalar`, `Sonuclar`, `Etkinlikler`, `Puanlar`, `Maclar`, `Kurallar`, `Yonetim`. (Adlar, 4. adımdaki açılır listelerin bu sekmeleri bulabilmesi için önemli.)
+2. Dokuz sekme oluştur: `Oyuncular`, `Turnuvalar`, `Sonuclar`, `Etkinlikler`, `Puanlar`, `Maclar`, `Kurallar`, `Yonetim`, `Medya`. (Adlar, 4. adımdaki açılır listelerin bu sekmeleri bulabilmesi için önemli.)
 3. Her sekmeye `data/` klasöründeki aynı adlı CSV dosyasını içe aktar: **Dosya → İçe aktar → Yükle → "Mevcut sayfayı değiştir"**. Dosyaları GitHub'daki repodan alabilirsin (repo → `data` → dosya → **Download raw file**).
    - İçe aktardıktan sonra adında **"(örnek)"** geçen satırları sil: bunlar sadece görünümü göstermek için konmuş sahte turnuva ve etkinliklerdir.
    - İlk satırdaki başlıkları değiştirme; site sütunları bu adlarla bulur.
@@ -15,9 +15,9 @@ Sitedeki sıralama, turnuvalar ve etkinlikler tek bir Google E-Tablo'dan okunur.
    - `tur` sütunu → `Puanlar!A2:A`
    - `Maclar` sekmesinde: `turnuva_id` → `Turnuvalar!A2:A`; `oyuncu1_id` ve `oyuncu2_id` → `Oyuncular!A2:A`; `tur` → "Açılır liste" → `Final`, `Üçüncülük maçı`, `Yarı final`, `Çeyrek final`, `Son 16`, `Son 32`, `Son 64`, `Ön tur`; `kazanan` → `1`, `2`
    - `Oyuncular` ve `Turnuvalar` sekmelerindeki `cinsiyet` sütunu → "Açılır liste" → `E`, `K`
-5. Her sekmeyi yayınla: **Dosya → Paylaş → Web'de yayınla → sekmeyi seç → "Virgülle ayrılmış değerler (.csv)" → Yayınla**. Çıkan 8 linki kopyala.
+5. Her sekmeyi yayınla: **Dosya → Paylaş → Web'de yayınla → sekmeyi seç → "Virgülle ayrılmış değerler (.csv)" → Yayınla**. Çıkan 9 linki kopyala.
 6. Linkleri `js/config.js` dosyasındaki `SHEETS` bölümüne yapıştır (bunu bir kez yazılımcı yapar):
-   `players` = Oyuncular, `tournaments` = Turnuvalar, `results` = Sonuclar, `events` = Etkinlikler, `ratios` = Puanlar, `matches` = Maclar, `rules` = Kurallar, `board` = Yonetim.
+   `players` = Oyuncular, `tournaments` = Turnuvalar, `results` = Sonuclar, `events` = Etkinlikler, `ratios` = Puanlar, `matches` = Maclar, `rules` = Kurallar, `board` = Yonetim, `media` = Medya.
 
 ## 2. Günlük güncellemeler
 
@@ -81,6 +81,17 @@ Turnuva bitince her oyuncu için `Sonuclar` sekmesine **bir** satır ekle: oyunc
 
 ### Yönetim kadrosu (ana sayfa)
 `Yonetim` sekmesi: `ad`, `gorev_tr`, `gorev_en`, `donem`. Her satır bir kişi; sıra tablodaki sıradır (başkanı en üste yaz). Kartta adın baş harfleri otomatik çıkar. Yeni dönemde satırları ve `donem` değerini (`2027–2028`) güncellemen yeterli.
+
+### Kulüpten kareler (ana sayfa: video ve Instagram gönderileri)
+`Medya` sekmesi: `tarih`, `tur`, `link`, `poster`, `baslik_tr`, `baslik_en`, `aciklama_tr`, `aciklama_en`. En yeni tarih en başta görünür.
+- `tur` = `instagram`: `link` alanına gönderinin adresini yapıştır (`https://www.instagram.com/p/...` ya da `/reel/...`; sonundaki `?img_index=1` gibi kısım olabilir). Gönderi sitede Instagram'ın kendi çerçevesiyle, çok fotoğraflıysa kaydırılarak açılır. Hesap herkese açık olmalı. `poster` boş kalır.
+- `tur` = `video`: dosyayı önce küçült (aşağıdaki komut), `assets/media/` klasörüne koy, `link` alanına `assets/media/dosya.mp4`, `poster` alanına `assets/media/dosya.jpg` yaz. Sadece bu klasördeki dosyalar kabul edilir; başka adres yazılırsa satır atlanır.
+- Yeni video dosyası siteye GitHub'a yüklenince girer, Sheet'ten değil. Kısa dikey videolar için 720 piksel genişlik yeterli:
+```powershell
+ffmpeg -i ham\video.mp4 -vf "scale=720:-2" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 96k assets\media\video.mp4
+ffmpeg -ss 1 -i assets\media\video.mp4 -frames:v 1 -q:v 4 assets\media\video.jpg
+```
+- Telefon videoları çoğunlukla HEVC kodlu gelir ve bazı tarayıcılarda oynamaz; yukarıdaki komut H.264'e çevirir.
 
 ### WhatsApp ve Instagram
 Linkler `js/config.js` içindeki `CONTACT` bölümünde. WhatsApp grup linki sıfırlanırsa yeni linki oraya yapıştır. Grubun spam almaması için WhatsApp'ta grup ayarlarından "Yeni katılımcıları onayla" seçeneğini aç.

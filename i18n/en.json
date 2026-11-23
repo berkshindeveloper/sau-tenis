@@ -48,7 +48,9 @@
     "booking_rule_5": "If you miss a booking twice, you cannot book for the rest of the semester.",
     "booking_rule_6": "Weekend bookings are made in person with the facility staff during weekday office hours.",
     "booking_rule_7": "If you cannot book through the system, contact the facility manager.",
-    "booking_rule_8": "When you arrive for your booking, always check in at the facility desk."
+    "booking_rule_8": "When you arrive for your booking, always check in at the facility desk.",
+    "media_title": "From the club",
+    "media_open": "Open on Instagram →"
   },
   "ranking": {
     "title": "Rankings",
