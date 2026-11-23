@@ -5,6 +5,14 @@ export function safeUrl(s) {
   return /^https?:\/\//i.test(t) ? t : null;
 }
 
+// A WhatsApp group invite or wa.me link as is; a phone number becomes a wa.me link.
+export function whatsappLink(value) {
+  const url = safeUrl(value);
+  if (url) return /^https:\/\/(chat\.whatsapp\.com|wa\.me)\//i.test(url) ? url : null;
+  const v = String(value ?? "").trim();
+  return /^\+?[\d\s()-]{7,}$/.test(v) ? `https://wa.me/${v.replace(/\D/g, "")}` : null;
+}
+
 export function flagClass(code) {
   const c = String(code ?? "").trim().toLowerCase();
   return /^[a-z]{2}$/.test(c) ? `fi fi-${c}` : null;

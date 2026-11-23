@@ -1,11 +1,13 @@
 // Calendar card shared by the calendar page and the home page.
 import { el, field, fmtDate, fmtPoints, safeUrl } from "./ui.js";
-import { toNumber } from "./ranking.js";
+import { toNumber, MONTH_ONLY } from "./ranking.js";
 import { t, lang } from "./shell.js";
 
 export function calendarCard({ kind, row, date }, isPast) {
   const L = lang();
-  const when = fmtDate(date, L, { weekday: "short", day: "numeric", month: "long" }) + (row.saat ? ` · ${row.saat}` : "");
+  const when = MONTH_ONLY.test(String(row.tarih ?? "").trim())
+    ? fmtDate(date, L, { month: "long", year: "numeric" })
+    : fmtDate(date, L, { weekday: "short", day: "numeric", month: "long" }) + (row.saat ? ` · ${row.saat}` : "");
   if (kind === "tournament") {
     const level = toNumber(row.puan);
     const signup = !isPast && safeUrl(row.kayit_linki);

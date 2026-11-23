@@ -9,10 +9,11 @@ export const SHEETS = {
   events: "",
   matches: "",
   rules: "",
+  board: "",
 };
 
-// instagram: full profile link. whatsapp: number with country code, digits only (e.g. 905xxxxxxxxx).
+// instagram: full profile link. whatsapp: group invite link (https://chat.whatsapp.com/...) or a number with country code.
 export const CONTACT = {
   instagram: "https://www.instagram.com/sauteniskulubu/",
-  whatsapp: "",
+  whatsapp: "https://chat.whatsapp.com/DSzS1ymyAwLEruy9X5472W",
 };

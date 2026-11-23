@@ -1,8 +1,7 @@
 id,ad_tr,ad_en,tarih,donem,cinsiyet,puan,durum,kayit_linki
-kasim26-e,SAU Republic Cup (SKS) — Erkekler,SAU Republic Cup (SKS) — Men,02.11.2026,2026-Güz,E,1000,Bitti,
-kasim26-k,SAU Republic Cup (SKS) — Kadınlar,SAU Republic Cup (SKS) — Women,02.11.2026,2026-Güz,K,1000,Bitti,
-ornek-kis26-e,Kış Turnuvası (örnek),Winter Tournament (sample),14.12.2026,2026-Güz,E,1000,Planlandı,https://example.com/kayit
-mart27-e,Spring Cup — Erkekler,Spring Cup — Men,15.03.2027,2027-Bahar,E,1000,Planlandı,
-mart27-k,Spring Cup — Kadınlar,Spring Cup — Women,15.03.2027,2027-Bahar,K,1000,Planlandı,
-mayis27-e,Spring Cup — Erkekler,Spring Cup — Men,17.05.2027,2027-Bahar,E,1000,Planlandı,
-mayis27-k,Spring Cup — Kadınlar,Spring Cup — Women,17.05.2027,2027-Bahar,K,1000,Planlandı,
+kasim26-e,SAU Republic Cup (SKS) — Erkekler,SAU Republic Cup (SKS) — Men,03.11.2026,2026-Güz,E,1000,Bitti,
+kasim26-k,SAU Republic Cup (SKS) — Kadınlar,SAU Republic Cup (SKS) — Women,03.11.2026,2026-Güz,K,1000,Bitti,
+mart27-e,Spring Cup (SKS) — Erkekler,Spring Cup (SKS) — Men,03.2027,2027-Bahar,E,1000,Planlandı,
+mart27-k,Spring Cup (SKS) — Kadınlar,Spring Cup (SKS) — Women,03.2027,2027-Bahar,K,1000,Planlandı,
+mayis27-e,Spring Cup (SKS) — Erkekler,Spring Cup (SKS) — Men,05.2027,2027-Bahar,E,1000,Planlandı,
+mayis27-k,Spring Cup (SKS) — Kadınlar,Spring Cup (SKS) — Women,05.2027,2027-Bahar,K,1000,Planlandı,

@@ -34,13 +34,15 @@ npm test
 | `data/*.csv` | `config.js` linkleri boşken okunan veri; E-Tablo'ya içe aktarılacak şablon |
 | `mockup/yonler.html` | Onaylanan tasarım mockup'ı |
 
-**Veri durumu:** `data/` içindeki Kasım 2026 turnuvası sonuçları gerçek. "(örnek)" etiketli turnuva ve etkinlik satırları sadece görünümü göstermek için var; yayından önce silinmeli.
+**Veri durumu:** `data/` içindeki her şey gerçek: Kasım 2026 turnuvası (sonuçlar, maçlar, kurallar), Mart ve Mayıs 2027 turnuvaları (gün belli değil), 26 Ekim tenis kursu, 2026–2027 yönetim kadrosu.
 
 ## Yayınlama (GitHub Pages)
 
-1. Kulübün ortak Gmail'iyle bir GitHub hesabı aç. Kullanıcı adı site adresi olur (`sautenis` → `https://sautenis.github.io`).
-2. Bu klasörü o hesapta `sautenis.github.io` adlı bir repoya gönder (GitHub Desktop: Add existing repository → Publish).
+Site şimdilik Berkcan'ın kendi GitHub hesabında yayınlanıyor (adres: `https://<kullanıcı>.github.io/sau-tenis/`).
+1. github.com → **New repository** → ad `sau-tenis`, **Public**, README eklemeden oluştur.
+2. Bu klasörden: `git remote add origin https://github.com/<kullanıcı>/sau-tenis.git` ve `git push -u origin main` (ilk seferde GitHub giriş penceresi açılır).
 3. Repo → **Settings → Pages → Source: Deploy from a branch → `main` / `(root)`** → Save. Bir iki dakika sonra site yayında olur.
+4. Yönetim değişince repo **Settings → Transfer ownership** ile kulübün hesabına aktarılabilir (adres değişir).
 
 ## Kapak videosu
 

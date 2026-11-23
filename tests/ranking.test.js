@@ -149,3 +149,9 @@ test("toNumber İngilizce yerel ayar ve yüzde işareti", () => {
   assert.equal(toNumber("65%"), 65);
   assert.equal(toNumber("%2,5"), 2.5);
 });
+
+test("parseDate sadece ay girişini (03.2027) ayın 1'i olarak okur", () => {
+  const d = parseDate("03.2027");
+  assert.deepEqual([d.getFullYear(), d.getMonth(), d.getDate()], [2027, 2, 1]);
+  assert.equal(parseDate("13.2027"), null);
+});

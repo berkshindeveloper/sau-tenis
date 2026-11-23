@@ -68,6 +68,11 @@ test("maça turnuva satırı, kararlı id ve ISO gün eklenir", () => {
   assert.equal(x.day, "2026-11-04");
 });
 
+test("saat varsa taşınır, yoksa boş", () => {
+  assert.equal(one({ saat: " 11:00 " }).time, "11:00");
+  assert.equal(one({}).time, "");
+});
+
 test("hatalı satırlar atlanır: bilinmeyen oyuncu/turnuva, aynı oyuncu, kötü kazanan, W/O ama kazanan yok, boş tur, okunamayan tarih", () => {
   const bad = [
     m({ oyuncu2_id: "yok" }),

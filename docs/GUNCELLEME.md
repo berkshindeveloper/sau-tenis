@@ -5,7 +5,7 @@ Sitedeki sıralama, turnuvalar ve etkinlikler tek bir Google E-Tablo'dan okunur.
 ## 1. Tabloyu bir kez kurmak (ilk sefer)
 
 1. Kulübün ortak Gmail hesabıyla Google E-Tablo'da yeni bir tablo aç. **Dosya → Ayarlar → Yerel ayar: Türkiye** seç (tarih ve sayı biçimleri buna göre okunur).
-2. Yedi sekme oluştur: `Oyuncular`, `Turnuvalar`, `Sonuclar`, `Etkinlikler`, `Puanlar`, `Maclar`, `Kurallar`. (Adlar, 4. adımdaki açılır listelerin bu sekmeleri bulabilmesi için önemli.)
+2. Sekiz sekme oluştur: `Oyuncular`, `Turnuvalar`, `Sonuclar`, `Etkinlikler`, `Puanlar`, `Maclar`, `Kurallar`, `Yonetim`. (Adlar, 4. adımdaki açılır listelerin bu sekmeleri bulabilmesi için önemli.)
 3. Her sekmeye `data/` klasöründeki aynı adlı CSV dosyasını içe aktar: **Dosya → İçe aktar → Yükle → "Mevcut sayfayı değiştir"**. Dosyaları GitHub'daki repodan alabilirsin (repo → `data` → dosya → **Download raw file**).
    - İçe aktardıktan sonra adında **"(örnek)"** geçen satırları sil: bunlar sadece görünümü göstermek için konmuş sahte turnuva ve etkinliklerdir.
    - İlk satırdaki başlıkları değiştirme; site sütunları bu adlarla bulur.
@@ -15,9 +15,9 @@ Sitedeki sıralama, turnuvalar ve etkinlikler tek bir Google E-Tablo'dan okunur.
    - `tur` sütunu → `Puanlar!A2:A`
    - `Maclar` sekmesinde: `turnuva_id` → `Turnuvalar!A2:A`; `oyuncu1_id` ve `oyuncu2_id` → `Oyuncular!A2:A`; `tur` → "Açılır liste" → `Final`, `Üçüncülük maçı`, `Yarı final`, `Çeyrek final`, `Son 16`, `Son 32`, `Son 64`, `Ön tur`; `kazanan` → `1`, `2`
    - `Oyuncular` ve `Turnuvalar` sekmelerindeki `cinsiyet` sütunu → "Açılır liste" → `E`, `K`
-5. Her sekmeyi yayınla: **Dosya → Paylaş → Web'de yayınla → sekmeyi seç → "Virgülle ayrılmış değerler (.csv)" → Yayınla**. Çıkan 7 linki kopyala.
+5. Her sekmeyi yayınla: **Dosya → Paylaş → Web'de yayınla → sekmeyi seç → "Virgülle ayrılmış değerler (.csv)" → Yayınla**. Çıkan 8 linki kopyala.
 6. Linkleri `js/config.js` dosyasındaki `SHEETS` bölümüne yapıştır (bunu bir kez yazılımcı yapar):
-   `players` = Oyuncular, `tournaments` = Turnuvalar, `results` = Sonuclar, `events` = Etkinlikler, `ratios` = Puanlar, `matches` = Maclar, `rules` = Kurallar.
+   `players` = Oyuncular, `tournaments` = Turnuvalar, `results` = Sonuclar, `events` = Etkinlikler, `ratios` = Puanlar, `matches` = Maclar, `rules` = Kurallar, `board` = Yonetim.
 
 ## 2. Günlük güncellemeler
 
@@ -41,7 +41,7 @@ Sitedeki sıralama, turnuvalar ve etkinlikler tek bir Google E-Tablo'dan okunur.
 
 - `puan`: şampiyonun alacağı puan. Yönetim kararıyla her turnuva **1000** puandır; diğer turlar `Puanlar` sekmesindeki oranlarla hesaplanır.
 - `donem`: puanlar dönem dönem ayrı tutulur (`2026-Güz`, `2027-Bahar`). Aynı dönemin turnuvalarına aynı yazımı ver.
-- `tarih`: `15.03.2027` biçiminde.
+- `tarih`: `15.03.2027` biçiminde. Gün henüz belli değilse sadece ay yazılabilir (`03.2027`); takvimde "Mart 2027" görünür.
 - `kayit_linki` doluysa takvimde "Kayıt ol" düğmesi çıkar. Sadece `https://` ile başlayan linkler gösterilir.
 
 ### Turnuva sonuçları
@@ -60,14 +60,15 @@ Turnuva bitince her oyuncu için `Sonuclar` sekmesine **bir** satır ekle: oyunc
 ### Maçlar (Maçlar sayfası)
 `Maclar` sekmesine her maç için **bir** satır ekle. Sayfa günü, turnuvayı ve turu bu satırlardan çıkarır (Sofascore gibi gün gün liste):
 
-| turnuva_id | tur | sira | tarih | kort | oyuncu1_id | oyuncu2_id | kazanan | setler | oyunlar | durum |
-|---|---|---|---|---|---|---|---|---|---|---|
-| bahar27-e | Final | 4 | 16.03.2027 | 2 | ali-yilmaz | veli-kaya | 1 | 2-0 | 6-3 6-4 | |
+| turnuva_id | tur | sira | tarih | kort | oyuncu1_id | oyuncu2_id | kazanan | setler | oyunlar | durum | saat |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bahar27-e | Final | 4 | 16.03.2027 | 2 | ali-yilmaz | veli-kaya | 1 | 2-0 | 6-3 6-4 | | |
 
 - `sira`: o günkü oynanış sırası (1, 2, 3...). Gün içinde maçlar bu sıraya göre dizilir.
 - `kazanan`: `1` oyuncu1 kazandı, `2` oyuncu2 kazandı. **Boş bırakılırsa maç "Planlandı" görünür** (kura çekilince önceden girebilirsin).
 - `setler`: kazanılan set sayısı, **kazanan başa** yazılır (`2-0`, `2-1`, tek setlik maçta `1-0`). Boş bırakılırsa `oyunlar`dan hesaplanır.
 - `oyunlar`: set başına oyun skoru, **kazanan başa** ve boşlukla ayrılmış (`6-3 6-4`; 10 sayılık tie-break `10-7` diye yazılır). Boş bırakılabilir, o zaman sadece set sayısı görünür.
+- `saat`: isteğe bağlı (`11:00`). Genelde sadece günün ilk maçına yazılır, sonrakiler "ardından" oynanır.
 - `durum`: normalde boş. Rakip hiç çıkmadıysa `W/O` yaz (skor gösterilmez, kazanan `kazanan` sütunundan gelir).
 - Aynı turnuvada aynı iki oyuncu ikinci kez maç yapmaz: sayfadaki maç bağlantısı `turnuva_id` + iki oyuncudan oluşur.
 - Okunamayan satır (bilinmeyen oyuncu, bozuk tarih, `kazanan` 1/2 dışında) atlanır; sayfa çalışmaya devam eder.
@@ -77,6 +78,12 @@ Turnuva bitince her oyuncu için `Sonuclar` sekmesine **bir** satır ekle: oyunc
 - `tur` **doluysa** satır "Maç formatı" tablosuna girer (örn. `Final` → "3 set üzerinden, her set 6 oyun"), aynı format maç kartında da görünür.
 - `tur` **boşsa** satır "Kurallar" listesine girer.
 - `turnuva_id` boşsa kural tüm turnuvalarda görünür; doluysa sadece o turnuvada.
+
+### Yönetim kadrosu (ana sayfa)
+`Yonetim` sekmesi: `ad`, `gorev_tr`, `gorev_en`, `donem`. Her satır bir kişi; sıra tablodaki sıradır (başkanı en üste yaz). Kartta adın baş harfleri otomatik çıkar. Yeni dönemde satırları ve `donem` değerini (`2027–2028`) güncellemen yeterli.
+
+### WhatsApp ve Instagram
+Linkler `js/config.js` içindeki `CONTACT` bölümünde. WhatsApp grup linki sıfırlanırsa yeni linki oraya yapıştır. Grubun spam almaması için WhatsApp'ta grup ayarlarından "Yeni katılımcıları onayla" seçeneğini aç.
 
 ### Etkinlik (antrenman, buluşma vb.)
 `Etkinlikler` sekmesine satır ekle: `tarih`, `saat`, `baslik_tr`, `baslik_en`, `aciklama_tr`, `aciklama_en`, `yer`, `link`. İngilizce sütunlar boşsa İngilizce sayfada Türkçesi görünür.

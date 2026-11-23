@@ -237,3 +237,16 @@ tr.small .pts { font-size: 17px; }
 .fmt-table td:first-child { font-weight: 600; white-space: nowrap; }
 .rule-list { margin: 0; padding-left: 20px; display: grid; gap: 10px; }
 .rule-list li::marker { color: var(--neon); }
+
+/* ---- home: board and booking ---- */
+.board-wrap { margin-top: 32px; }
+.board-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+.board { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 10px; }
+.member { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+.initials { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--neon); color: var(--bg); font: 800 17px var(--display); letter-spacing: .02em; }
+.member b { display: block; font-weight: 600; }
+.member small { color: var(--muted); font-size: 12px; }
+.booking { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.booking .panel p { margin: 0 0 16px; color: var(--muted); }
+@media (max-width: 800px) { .booking { grid-template-columns: 1fr; } }
+.m-meta b.m-time { color: var(--text); font-size: 12px; }

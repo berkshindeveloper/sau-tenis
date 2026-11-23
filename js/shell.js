@@ -1,6 +1,6 @@
 // Runs on every page: waits for the language file, fills the footer links and year.
 import { CONTACT } from "./config.js";
-import { el, safeUrl } from "./ui.js";
+import { el, safeUrl, whatsappLink } from "./ui.js";
 
 export const t = (key) => window.I18n.t(key);
 export const lang = () => window.I18n.lang;
@@ -9,10 +9,7 @@ export const roundLabel = (round, group = "rounds") => {
   return label === `${group}.${round}` ? round : label;
 };
 
-export function whatsappUrl() {
-  const n = String(CONTACT.whatsapp).replace(/\D/g, "");
-  return n ? `https://wa.me/${n}` : null;
-}
+export const whatsappUrl = () => whatsappLink(CONTACT.whatsapp);
 
 function footer() {
   document.querySelectorAll("[data-year]").forEach((n) => { n.textContent = new Date().getFullYear(); });

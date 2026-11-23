@@ -55,6 +55,7 @@ export function buildMatches(data) {
       day: isoDay(date),
       date,
       court: row.kort ?? "",
+      time: String(row.saat ?? "").trim(),
       p1, p2, winner, sets, games,
       status: !winner ? "scheduled" : walkover ? "walkover" : "done",
     });

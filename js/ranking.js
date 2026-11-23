@@ -6,13 +6,16 @@ export const WITHDRAWN = "Çekildi";
 
 const ISO_DATE = /^(\d{4})-(\d{1,2})-(\d{1,2})$/;
 const TR_DATE = /^(\d{1,2})[./](\d{1,2})[./](\d{4})$/;
+export const MONTH_ONLY = /^(\d{1,2})[./](\d{4})$/;
 
 // Sheets in Turkish locale exports dates as 02.11.2026; ISO is accepted too.
+// "03.2027" (day not known yet) reads as the 1st of that month.
 export function parseDate(s) {
   const t = String(s ?? "").trim();
   let m, y, mo, d;
   if ((m = t.match(ISO_DATE))) [, y, mo, d] = m;
   else if ((m = t.match(TR_DATE))) [, d, mo, y] = m;
+  else if ((m = t.match(MONTH_ONLY))) [, mo, y, d] = [...m, 1];
   else return null;
   const date = new Date(+y, +mo - 1, +d);
   return date.getMonth() === +mo - 1 && date.getDate() === +d ? date : null;

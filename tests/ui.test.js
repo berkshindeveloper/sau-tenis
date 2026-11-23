@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { safeUrl, flagClass, fmtPoints, field } from "../js/ui.js";
+import { safeUrl, flagClass, fmtPoints, field, whatsappLink } from "../js/ui.js";
 
 test("safeUrl sadece http(s)", () => {
   assert.equal(safeUrl("javascript:alert(1)"), null);
@@ -29,4 +29,13 @@ test("field EN boşsa TR", () => {
   assert.equal(field({ baslik_tr: "Kış", baslik_en: "" }, "baslik", "en"), "Kış");
   assert.equal(field({ baslik_tr: "Kış", baslik_en: "Winter" }, "baslik", "en"), "Winter");
   assert.equal(field({}, "baslik", "tr"), "");
+});
+
+test("whatsappLink grup ve wa.me linkini aynen, numarayı wa.me olarak verir; gerisi null", () => {
+  assert.equal(whatsappLink("https://chat.whatsapp.com/ABC123"), "https://chat.whatsapp.com/ABC123");
+  assert.equal(whatsappLink("https://wa.me/905551112233"), "https://wa.me/905551112233");
+  assert.equal(whatsappLink("+90 555 111 22 33"), "https://wa.me/905551112233");
+  assert.equal(whatsappLink("https://evil.example/x"), null);
+  assert.equal(whatsappLink("javascript:alert(1)"), null);
+  assert.equal(whatsappLink(""), null);
 });

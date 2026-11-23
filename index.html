@@ -53,21 +53,45 @@
       <p data-i18n="home.club_text"></p>
       <div class="actions" id="club-actions"></div>
     </div>
+    <div class="board-wrap" id="board-wrap">
+      <div class="board-head"><h3 class="sub-h" data-i18n="home.board_title">Yönetim kadromuz</h3><span class="muted" id="board-season"></span></div>
+      <div class="board" id="board"></div>
+    </div>
   </section>
 
   <section class="sec" id="kortlar">
     <div class="h"><h2 data-i18n="home.courts_title">Kortlarımız</h2>
-      <a href="https://www.google.com/maps/search/?api=1&amp;query=Sakarya+%C3%9Cniversitesi+Tenis+Kortlar%C4%B1" target="_blank" rel="noopener" data-i18n="home.map">Haritada aç</a></div>
+      <a href="https://maps.app.goo.gl/SNNvYgb9ZLHgkrCg6" target="_blank" rel="noopener" data-i18n="home.map">Haritada aç</a></div>
     <p class="lead" data-i18n="home.courts_text"></p>
     <div class="facts">
       <div class="fact"><span data-i18n="home.courts_count"></span><b data-i18n="home.courts_count_v"></b></div>
       <div class="fact"><span data-i18n="home.courts_surface"></span><b data-i18n="home.courts_surface_v"></b></div>
       <div class="fact"><span data-i18n="home.courts_hours"></span><b data-i18n="home.courts_hours_v"></b></div>
-      <div class="fact"><span data-i18n="home.courts_access"></span><b data-i18n="home.courts_access_v"></b></div>
+      <div class="fact"><span data-i18n="home.courts_free"></span><b data-i18n="home.courts_free_v"></b></div>
     </div>
-    <!-- shortcut: map searches by name until the club sends the exact pin; replace q= with coordinates then. -->
-    <iframe class="map" title="SAÜ Tenis Kortları" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-      src="https://www.google.com/maps?q=Sakarya+%C3%9Cniversitesi+Tenis+Kortlar%C4%B1&amp;output=embed"></iframe>
+    <div class="booking">
+      <div class="panel">
+        <h3 data-i18n="home.booking_title">Rezervasyon</h3>
+        <p data-i18n="home.booking_text"></p>
+        <a class="btn btn-neon" href="https://sks.sabis.sakarya.edu.tr/" target="_blank" rel="noopener" data-i18n="home.booking_button">Rezervasyon yap</a>
+      </div>
+      <div class="panel">
+        <h3 data-i18n="home.booking_rules">Rezervasyon kuralları</h3>
+        <ul class="rule-list">
+          <li data-i18n="home.booking_rule_1"></li>
+          <li data-i18n="home.booking_rule_2"></li>
+          <li data-i18n="home.booking_rule_3"></li>
+          <li data-i18n="home.booking_rule_4"></li>
+          <li data-i18n="home.booking_rule_5"></li>
+          <li data-i18n="home.booking_rule_6"></li>
+          <li data-i18n="home.booking_rule_7"></li>
+          <li data-i18n="home.booking_rule_8"></li>
+        </ul>
+      </div>
+    </div>
+    <!-- Pin: "Sakarya Üniversitesi Spor Tesisleri" from the club's Maps link. -->
+    <iframe class="map" title="SAÜ Spor Tesisleri" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      src="https://www.google.com/maps?q=40.7429799,30.3281878&amp;z=17&amp;output=embed"></iframe>
   </section>
 
   <section class="sec">

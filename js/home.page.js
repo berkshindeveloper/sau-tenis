@@ -3,7 +3,7 @@ import { rankingWithMovement, currentSeason } from "./ranking.js";
 import { splitCalendar } from "./calendar.js";
 import { calendarCard } from "./cards.js";
 import { CONTACT } from "./config.js";
-import { el, flagClass, fmtPoints, safeUrl } from "./ui.js";
+import { el, field, flagClass, fmtPoints, safeUrl } from "./ui.js";
 import { ready, t, lang, whatsappUrl, showLoadError } from "./shell.js";
 
 await ready();
@@ -19,6 +19,21 @@ function contactButtons() {
     wa && el("a", { class: "btn btn-neon", href: wa, target: "_blank", rel: "noopener" }, t("home.join")),
     ig && el("a", { class: "btn", href: ig, target: "_blank", rel: "noopener" }, t("common.instagram")),
   ].filter(Boolean));
+}
+
+// Initials of the first and last word, as on the club's Instagram board post (BŞ, EM).
+function initials(name) {
+  const w = name.trim().split(/\s+/);
+  return (w[0][0] + (w.length > 1 ? w[w.length - 1][0] : "")).toLocaleUpperCase("tr");
+}
+
+function board() {
+  const rows = data.board.filter((r) => r.ad);
+  document.getElementById("board-wrap").hidden = !rows.length;
+  document.getElementById("board-season").textContent = rows[0]?.donem ?? "";
+  document.getElementById("board").replaceChildren(...rows.map((r) => el("div", { class: "member" },
+    el("span", { class: "initials", "aria-hidden": "true" }, initials(r.ad)),
+    el("span", {}, el("b", {}, r.ad), el("small", {}, field(r, "gorev", lang()))))));
 }
 
 function top5(gender) {
@@ -39,6 +54,7 @@ function top5(gender) {
 
 function render() {
   contactButtons();
+  board();
   const next = splitCalendar(data).upcoming.slice(0, 3);
   upcomingBox.replaceChildren(next.length
     ? el("div", { class: "cards" }, next.map((i) => calendarCard(i, false)))

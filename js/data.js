@@ -8,6 +8,7 @@ const LOCAL = {
   events: "data/etkinlikler.csv",
   matches: "data/maclar.csv",
   rules: "data/kurallar.csv",
+  board: "data/yonetim.csv",
 };
 
 // Sheets headers and cells often carry stray spaces or capitals, and exports end in blank rows.

@@ -36,6 +36,7 @@ function matchRow(m) {
   const cols = ["1fr", m.sets && "30px", m.games.length && `repeat(${m.games.length}, 26px)`].filter(Boolean).join(" ");
   const row = el("button", { type: "button", class: "mrow", "aria-current": m === selected ? "true" : null },
     el("div", { class: "m-meta" },
+      m.time ? el("b", { class: "m-time" }, m.time) : null,
       el("span", {}, roundLabel(m.round, "match_rounds")),
       el("b", { class: m.status }, t(`matches.${m.status}`))),
     el("div", { class: "m-rows", style: `--cols:${cols}` }, playerRow(m.p1, 1, m), playerRow(m.p2, 2, m)));
@@ -72,6 +73,7 @@ function matchCard(m) {
   };
   const info = [
     [t("matches.date"), fmtDate(m.date, L)],
+    m.time && [t("matches.time"), m.time],
     [t("matches.round"), roundLabel(m.round, "match_rounds")],
     m.court && [t("matches.court"), m.court],
     format && [t("matches.format"), field(format, "kural", L)],
