@@ -60,7 +60,8 @@
     "col_player": "Player",
     "col_points": "Points",
     "col_played": "Events",
-    "empty": "No results this season yet."
+    "empty": "No results this season yet.",
+    "unranked": "Club members yet to play a tournament"
   },
   "player": {
     "page_title": "Player · SAÜ Tennis",

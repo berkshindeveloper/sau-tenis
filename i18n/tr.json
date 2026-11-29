@@ -60,7 +60,8 @@
     "col_player": "Oyuncu",
     "col_points": "Puan",
     "col_played": "Turnuva",
-    "empty": "Bu dönemde henüz sonuç yok."
+    "empty": "Bu dönemde henüz sonuç yok.",
+    "unranked": "Henüz turnuvaya katılmayan kulüp üyeleri"
   },
   "player": {
     "page_title": "Oyuncu · SAÜ Tenis",
