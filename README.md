@@ -48,12 +48,12 @@ Site şimdilik Berkcan'ın kendi GitHub hesabında yayınlanıyor (adres: `https
 
 ## Kapak videosu
 
-Drone videosu gelince 12 saniyelik sessiz bir döngü ve kapak görseli üret:
+Ana sayfadaki kapak videosu (`assets/hero.mp4`, 9 sn, sessiz, dikişsiz döngü) ve kapak görseli (`assets/hero.jpg`) hazır, `index.html`'de açık. Değiştirmek için yeni bir 16:9 görüntüden sessiz bir döngü üret:
 ```powershell
 ffmpeg -ss 00:00:05 -t 12 -i ham\drone.mp4 -an -vf "scale=-2:720" -c:v libx264 -crf 28 -preset slow -movflags +faststart assets\hero.mp4
 ffmpeg -i assets\hero.mp4 -frames:v 1 assets\hero.jpg
 ```
-Sonra `index.html`'deki yorum satırına alınmış `<video>` etiketini aç. Ham videolar `ham/` klasörüne konur, git'e girmez.
+Ham videolar `ham/` klasörüne konur, git'e girmez. Tanıtım filmi ana sayfadaki "Kulüpten kareler" bölümünde (`data/medya.csv`, `assets/media/tanitim.mp4`).
 
 ## Sırada ne var
-Kort bilgileri, kulüp metni, oyuncu ülkeleri, Instagram/WhatsApp, kesin harita konumu, fotoğraflar ve drone videosu geldikçe yerine konacak. Ayrıca yayından önce oyunculara duyuru yapılmalı (KVKK).
+Kort bilgileri, kulüp metni, oyuncu ülkeleri, Instagram/WhatsApp, kesin harita konumu, fotoğraflar geldikçe yerine konacak. Ayrıca yayından önce oyunculara duyuru yapılmalı (KVKK).
