@@ -51,7 +51,6 @@ function render() {
     el("tbody", {}, rows.map((r) => el("tr", { class: r.rank <= 3 ? "top" : r.rank > 10 ? "small" : null },
       el("td", { class: "rk" }, r.rank), movement(r.change), playerCell(r.player),
       el("td", { class: "r pts" }, fmtPoints(r.points, L)), el("td", { class: "r cnt" }, r.played))),
-      unranked.length > 0 && el("tr", { class: "small" }, el("td", { colspan: 5, class: "muted" }, t("ranking.unranked"))),
       unranked.map((p) => el("tr", { class: "small" },
         el("td", { class: "rk" }, "–"), el("td", { class: "mv" }), playerCell(p),
         el("td", { class: "r pts" }, "–"), el("td", { class: "r cnt" }, 0))))));
