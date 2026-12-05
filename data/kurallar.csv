@@ -1,12 +1,11 @@
 turnuva_id,tur,kural_tr,kural_en
-kasim26-e,Ön tur,"1 set, 4 oyun","1 set, 4 games"
 kasim26-e,Son 16,"1 set, 4 oyun","1 set, 4 games"
 kasim26-e,Çeyrek final,"1 set, 6 oyun","1 set, 6 games"
 kasim26-e,Yarı final,"3 set üzerinden, her set 6 oyun; setlerde 1-1 olursa 10 sayılık tie-break","Best of 3 sets, 6 games each; 10-point tiebreak at 1–1 in sets"
 kasim26-e,Üçüncülük maçı,"1 set, 4 oyun","1 set, 4 games"
 kasim26-e,Final,"3 set üzerinden, her set 6 oyun; setlerde 1-1 olursa 10 sayılık tie-break","Best of 3 sets, 6 games each; 10-point tiebreak at 1–1 in sets"
 kasim26-e,,"Tek eleme: her eşleşme tek maçtır, kaybeden elenir.","Single elimination: every tie is one match, and the loser is out."
-kasim26-e,,"1. Gün: Ön tur'dan çeyrek finale kadar Kort 1'de. İlk maç 11:00'de başlar, her maç öncekinin ardından oynanır.","Day 1: Round 1 to Quarterfinals on Court 1. The first match starts at 11:00, and each match follows the one before it."
+kasim26-e,,"1. Gün: Son 16'dan çeyrek finale kadar Kort 1'de. İlk maç 11:00'de başlar, her maç öncekinin ardından oynanır.","Day 1: Round of 16 to Quarterfinals on Court 1. The first match starts at 11:00, and each match follows the one before it."
 kasim26-e,,"2. Gün: yarı finaller, üçüncülük maçı ve final, hepsi Kort 2'de.","Day 2: Semifinals, Third Place and Final, all on Court 2."
 kasim26-e,,"3 set üzerinden oynanan maçlarda set skoru 1-1 olursa 3. set yerine 10 sayılık tie-break oynanır.","In best of 3 sets matches, if the score is 1–1 in sets, a 10-point tiebreak is played instead of a third set."
 kasim26-e,,"Maç çağrıldıktan yaklaşık 10 dakika sonra kortta olmayan oyuncu turnuvadan elenir.","If a player is not on court about 10 minutes after their match is called, they are eliminated from the tournament."

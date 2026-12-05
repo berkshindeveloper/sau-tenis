@@ -74,7 +74,7 @@ Berkcan A'yı seçti. Veri tabloda kaldığı için ileride B'ye geçiş mümkü
 
 ### Kasım 2026 turnuvasının gerçek sonuçları (2000 puan, 2026-Güz)
 Kaynak: Berkcan'ın kura ekran görüntüleri, 2026-11-21.
-- **Erkekler:** Elijah Şampiyon (2000) · Murat Finalist (1300) · Emre, Nurasyl Yarı final (800) · Deniz, Doğan, İbrahim, Yunaz Çeyrek final (400) · Yiğit, Zaidan, Baburbek, Axel, Aryo, Muhammed Fatih, Furkan Son 16 (200) · Yaşar, Gökay Çekildi (0). Toplam 17 oyuncu.
+- **Erkekler:** Elijah Şampiyon (2000) · Murat Finalist (1300) · Emre, Nurasyl Yarı final (800) · Deniz, Doğan, İbrahim, Yunaz Çeyrek final (400) · Yiğit, Zaidan, Baburbek, Axel, Aryo, Muhammed Fatih, Furkan Son 16 (200). Toplam 15 oyuncu.
 - **Kadınlar:** Melisa Şampiyon (2000) · Ebrar Finalist (1300) · Syefira, Zeynep Yarı final (800) · Rafina Çeyrek final (400).
 - Oyuncuların ülkeleri hâlâ eksik, bayrak sütunu boş kalır.
 
@@ -139,7 +139,7 @@ Bunlar gelmeden de site örnek veri ve yer tutucularla yapılabilir. Geldikçe y
 - Plan modundan çıkınca bu dokümanı `saü_tenis_website/docs/2026-11-21-site-design.md`'ye kopyala ve uygulama planına şu değişiklikleri işle:
   - Görev 1: tur listesine `Çekildi` (oran 0) ekle. Testler: `Çekildi` 0 puan alır, listede en altta görünür, `played`'e eklenmez. 0 puanlılar kendi aralarında ada göre sıralanır.
   - Görev 2: `sonuclar.csv`, `oyuncular.csv`, `turnuvalar.csv` örnek veri yerine yukarıdaki gerçek Kasım 2026 sonuçlarıyla yazılır (ülke boş). Sadece yaklaşan turnuva ve etkinlik örnek kalır.
-  - Görev 4 doğrulaması: Elijah 2.000 ile 1., Yaşar ve Gökay en altta 0; kadınlarda Melisa 1.
+  - Görev 4 doğrulaması: Elijah 2.000 ile 1.; kadınlarda Melisa 1.
 
 ## Doğrulama
 1. `node --test` ile `ranking.js` testleri geçmeli. Örnek: 2000'lik turnuvada şampiyon 2000, finalist 1300, çeyrek finalist 400 almalı. Bilinmeyen oyuncu satırı atlanmalı.

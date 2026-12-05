@@ -84,7 +84,7 @@ test("hareket: son turnuva hariç önceki sıraya göre", () => {
   assert.equal(r.find(x => x.player.id === "yunaz").change, -1);
   assert.equal(r.find(x => x.player.id === "elijah").change, 0);
 });
-test("Çekildi 0 puan, en altta, played 0", () => { /* gokay t1 Çekildi → points 0, played 0, son sırada; iki 0 puanlı ada göre */ });
+test("Çekildi 0 puan, en altta, played 0", () => { /* biri t1 Çekildi → points 0, played 0, son sırada; iki 0 puanlı ada göre */ });
 test("dönemin ilk turnuvasında change null", () => { /* sadece t1 varken hepsi null */ });
 test("yeni giren oyuncunun change'i null", () => { /* sadece t2'de oynayan */ });
 test("seasons tarih sırasına göre", () => { /* 2027-Bahar (Mart 2027), 2026-Yaz (Temmuz 2026), 2026-Güz → ["2027-Bahar","2026-Güz","2026-Yaz"] */ });
@@ -173,7 +173,7 @@ assert.deepEqual(normalizeRows([{ "Ad ": " Elijah ", ULKE: "GB" }, { "Ad ": "", 
 
 - [ ] **Step 1: Sayfayı kur.** Başlık "SIRALAMA", sağda dönem `<select>` (varsayılan `currentSeason`). Altında Erkekler/Kadınlar sekmeleri (`role="tablist"`, klavye ile değişir). Tablo: Sıra | ↑↓ | Oyuncu (bayrak + ad, link) | Puan | Turnuva. İlk 3'te `.top`, 11. satırdan itibaren `.small`. `change > 0` → `▲n` `.up`, `< 0` → `▼n` `.dn`, `0`/`null` → boş. `langchange` olunca yeniden çizilir.
 - [ ] **Step 2: Boş ve hata durumları.** O dönem ve cinsiyette satır yoksa `.empty` içinde "Bu dönemde henüz sonuç yok". `failed` doluysa üstte "Veriler şu an yüklenemedi, biraz sonra tekrar deneyin" mesajı.
-- [ ] **Step 3: Tarayıcıda doğrula.** `python -m http.server 8765` → Playwright ile `siralama.html` 1440 px ve 390 px. Beklenen: Elijah 2.000 ile 1. ve neon; Yaşar ve Gökay en altta 0; `?g=K`'da Melisa 1.; `?d=2030-Bahar` boş durum mesajını gösterir; EN'de başlıklar İngilizce ve puan `2,000`; 390 px'de yatay kaydırma yok (`document.documentElement.scrollWidth <= 390`); konsolda hata yok.
+- [ ] **Step 3: Tarayıcıda doğrula.** `python -m http.server 8765` → Playwright ile `siralama.html` 1440 px ve 390 px. Beklenen: Elijah 2.000 ile 1. ve neon; `?g=K`'da Melisa 1.; `?d=2030-Bahar` boş durum mesajını gösterir; EN'de başlıklar İngilizce ve puan `2,000`; 390 px'de yatay kaydırma yok (`document.documentElement.scrollWidth <= 390`); konsolda hata yok.
 - [ ] **Step 4: Commit.** `"feat: sıralama sayfası"`
 
 ---
